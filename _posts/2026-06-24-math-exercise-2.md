@@ -24,7 +24,13 @@ categories: [note, math]
 > 매칭(간선끼리 만나는 점 없는 간선부분집합)이 <br> X를 포화(간선의 부분집합에 X의 임의의점을 지나는애가 있음)<br>
 > 일 필요충분 조건이, X의 임의의 부분집합에 대해, 부분집합과 간선으로 이웃한 Y의 점 수가 언제나 그 이상.
 > 
-> 동치인 형식화로, 유한집합 $A$와 집합족 $(A_i) _{i \in [n]}$,  $A_i \subseteq A$에 대하여, $f: [n] \hookrightarrow A$ such that $f(i) \in A_i$가 존재할 필요충분조건은 $I \subseteq [n]$에 대해 $|\bigcup_{i\in I} A_i| \ge |I|$
+> 동치인 형식화로, 
+> 
+> 유한집합족 $(A\_i)\_{i \in [n]}$,  $A := \bigcup\_{i \in [n]} A\_i$에 대하여, 
+> 
+> $f: [n] \hookrightarrow A$ such that $f(i) \in A_i$가 존재할 필요충분조건은 
+> 
+> $I \subseteq [n]$에 대해 $\vert\bigcup_{i\in I} A_i\vert \ge \vert I \vert$
 >
 > 이거 동치인거 증명하고, 그 자체도 증명해보자.
 
@@ -101,7 +107,7 @@ $A$와 집합족 $(A_i) _{i \in I}$,  $A_i \subseteq A$에 대하여, $f: I \hoo
 
 보조정리
 
-> 유한집합들로만 이뤄진 집합족 $(A_i) _{i \in I}$에 대하여, $f: I \rightarrow \bigcup_{i\in I} A_i$ such that $f(i) \in A_i$가 언제나 단사가 아니면  $g: I' \rightarrow \bigcup_{i\in I'} A_i$ such that $g(i) \in A_i$가 항상 단사가 아닌 어느 유한 $I' \subseteq I$가 존재.
+> 유한집합들로만 이뤄진 집합족 $(A_i) _{i \in I}$에 대하여, $f: I \rightarrow \bigcup_{i\in I} A_i$ such that $f(i) \ㄹin A_i$가 언제나 단사가 아니면  $g: I' \rightarrow \bigcup_{i\in I'} A_i$ such that $g(i) \in A_i$가 항상 단사가 아닌 어느 유한 $I' \subseteq I$가 존재.
 
 
 proof.
