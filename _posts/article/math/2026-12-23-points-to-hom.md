@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Equations to Ideals, Points to Hom
-categories: [note, math]
+categories: [article, math]
 ---
 
 대수기하의 중심에 있는 스킴, 그중에서도 기본 조각인 아핀 스킴을 이해하려면 먼저 어째서 환이 기하적으로 해석될 수 있는지부터 짚어야 한다.
