@@ -8,9 +8,11 @@ categories: [note, math]
 
 이 글은 다항방정식의 해집합에서 출발해 다음 내용을 순서대로 다룬다.
 
-- 가환환 $R$ 위의 다항방정식 조건들을 다항식환 $P$의 아이디얼 $I$로 일반화한다.
+- 환 $R$ 위의 다항방정식 조건들을 다항식환 $P$의 아이디얼 $I$로 일반화한다.
 - 임의의 $R$-대수 $A$에 대해, $A$에서의 해집합과 $\operatorname{Hom}\_{R\text{-}\mathbf{Alg}}(P/I, A)$의 일대일 대응을 보인다.
 - $R\text{-}\mathbf{Alg}$에서 해집합과 준동형 집합으로 보내는 두 functor를 구성하고, 둘 사이의 자연동형을 보인다.
+
+이 글에서 다루는 모든 환과 대수는 단위원을 가지는 가환환·가환대수로 가정한다.
 
 ---
 
@@ -27,7 +29,7 @@ $$x^2 + y^2 = 25$$
 
 1번을 생각할 수 있는 근본적인 이유는 우리가 '대입'을 자연스럽게 떠올릴 수 있기 때문이다. 예를 들어 $x^2 + y^2 - 25$에 $(x, y) \mapsto (10.3, 4.5) \in \mathbb{R}^2$를 대입하면 $10.3^2 + 4.5^2 - 25 = 101.34 \in \mathbb{R}$처럼 그 결과가 $\mathbb{R}$에 놓인다고 기대할 수 있다.
 
-이러한 대입은 변수 간의 곱, 항들의 합, 그리고 계수와 상수항을 옮기는 연산($\mathbb{Z} \to \mathbb{R}$)을 요구한다. 일반 가환환 $R$로 옮겨보면 이는 정확히 $R$-대수가 갖추는 구조다. 따라서 가환환 $R$을 계수로 가지는 다항식에 $R$-대수 $A$의 원소를 대입하는 상황으로 자연스럽게 일반화할 수 있다.
+이러한 대입은 변수 간의 곱, 항들의 합, 그리고 계수와 상수항을 옮기는 연산($\mathbb{Z} \to \mathbb{R}$)을 요구한다. 일반 환 $R$로 옮겨보면 이는 정확히 $R$-대수가 갖추는 구조다. 따라서 환 $R$을 계수로 가지는 다항식에 $R$-대수 $A$의 원소를 대입하는 상황으로 자연스럽게 일반화할 수 있다.
 
 2번을 생각해보면, 해집합을 아예 다음과 같이 쓸 수도 있다.
 
@@ -38,11 +40,11 @@ $$\{ (a, b) \in \mathbb{Z}^2 \mid \text{for all } f \in (x^2 + y^2 - 25),\; f(a,
 이를 일반화해서 $P := R[x_1, \dots, x_n]$의 임의의 아이디얼 $I$를 잡으면, $R$에서의 해집합은 $\lbrace a \in R^n \mid \text{for all } f \in I,\; f(a) = 0 \rbrace$이 된다. 여기에 1번의 관찰을 합쳐, $V_A(I)$를 다음과 같이 정의한다.
 
 > **Definition**<br>
-> 단위원을 가지는 가환환 $R$, 다항식환 $P = R[x_1, \dots, x_n]$, $P$의 아이디얼 $I$, 그리고 가환 $R$-대수 $A$에 대하여, $A$에서의 $I$의 해집합을 다음과 같이 정의한다.
+> 환 $R$, 다항식환 $P = R[x_1, \dots, x_n]$, $P$의 아이디얼 $I$, 그리고 $R$-대수 $A$에 대하여, $A$에서의 $I$의 해집합을 다음과 같이 정의한다.
 >
 > $$V_A(I) := \bigl\{ a = (a_1, \dots, a_n) \in A^n \;\big|\; \forall f \in I,\; f(a) = 0 \bigr\}$$
 
-이제 $\mathbb{Z}, \mathbb{Q}, \mathbb{R}, \mathbb{F}_7$ 모두 단위원을 가진 가환환이므로 $\mathbb{Z}$-대수가 되고, 그대로 $A$ 자리에 넣을 수 있다.
+이제 $\mathbb{Z}, \mathbb{Q}, \mathbb{R}, \mathbb{F}_7$ 모두 $\mathbb{Z}$-대수이므로 그대로 $A$ 자리에 넣을 수 있다.
 
 ---
 
@@ -51,7 +53,7 @@ $$\{ (a, b) \in \mathbb{Z}^2 \mid \text{for all } f \in (x^2 + y^2 - 25),\; f(a,
 여기서 흥미로운 사실 하나가 나타난다. $V_A(I)$는 겉보기에 $A^n$의 부분집합이지만, $P$를 아이디얼 $I$로 자른 몫 $R$-대수 $P/I$를 꺼내면 완전히 대수적인 집합과 일대일 대응한다.
 
 > **Theorem 1**<br>
-> 단위원을 가지는 가환환 $R$, 다항식환 $P = R[x_1, \dots, x_n]$, $P$의 아이디얼 $I$, 그리고 canonical projection $\pi : P \to P/I$가 주어졌다고 하자. 임의의 가환 $R$-대수 $A$에 대하여, 다음 사상은 bijection이다.
+> 환 $R$, 다항식환 $P = R[x_1, \dots, x_n]$, $P$의 아이디얼 $I$, 그리고 canonical projection $\pi : P \to P/I$가 주어졌다고 하자. 임의의 $R$-대수 $A$에 대하여, 다음 사상은 bijection이다.
 >
 > $$\begin{aligned}
 > \Phi_A : \operatorname{Hom}_{R\text{-}\mathbf{Alg}}(P/I, A) &\longrightarrow V_A(I) \\
@@ -110,7 +112,7 @@ $\Phi_A = \alpha \circ \pi^*$는 두 bijection의 합성이므로 bijection이�
 
 다만 여기서 한 걸음 더 나가면 더 중요한 사실이 보인다. $A$를 고정해두지 않고, $R$-대수 준동형 $\varphi : A \to B$를 따라 $A$를 다른 $R$-대수 $B$로 바꿀 때 양쪽 집합이 함께 움직인다는 점이다.
 
-가환 $R$-대수들과 $R$-대수 준동형들의 범주를 $R\text{-}\mathbf{Alg}$라 하자. 이제 $R\text{-}\mathbf{Alg}$에서 $\mathbf{Set}$으로 가는 두 개의 functor를 정의한다.
+$R$-대수들과 $R$-대수 준동형들의 범주를 $R\text{-}\mathbf{Alg}$라 하자. 이제 $R\text{-}\mathbf{Alg}$에서 $\mathbf{Set}$으로 가는 두 개의 functor를 정의한다.
 
 첫째는 해집합 functor $V\_{(-)}(I) : R\text{-}\mathbf{Alg} \to \mathbf{Set}$이다.
 - 각 object $A$를 해집합 $V_A(I)$로 보낸다.
@@ -150,7 +152,7 @@ $$\begin{aligned}
 이제 Theorem 1에서 각 $A$마다 얻었던 일대일 대응 $\Phi_A$들을 모아두면, 이것이 단순한 집합 대응의 모음이 아니라 두 functor 사이의 자연동형을 이룬다.
 
 > **Theorem 2**<br>
-> 단위원을 가지는 가환환 $R$, 다항식환 $P = R[x_1, \dots, x_n]$, 그리고 $P$의 아이디얼 $I$에 대하여, 사상족 $\Phi = (\Phi_A)\_{A \in R\text{-}\mathbf{Alg}}$는 두 functor 사이의 자연동형이다.
+> 환 $R$, 다항식환 $P = R[x_1, \dots, x_n]$, 그리고 $P$의 아이디얼 $I$에 대하여, 사상족 $\Phi = (\Phi_A)\_{A \in R\text{-}\mathbf{Alg}}$는 두 functor 사이의 자연동형이다.
 >
 > $$\Phi : \operatorname{Hom}_{R\text{-}\mathbf{Alg}}(P/I, -) \xrightarrow{\;\sim\;} V_{(-)}(I)$$
 
