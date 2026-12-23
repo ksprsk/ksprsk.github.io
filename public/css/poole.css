@@ -284,18 +284,27 @@ blockquote p:last-child {
 .page details summary > * {
   margin: 0;
 }
-.post details > p:has(> mjx-container:only-child),
-.page details > p:has(> mjx-container:only-child) {
+.post details > p:has(> mjx-container[display="true"]),
+.page details > p:has(> mjx-container[display="true"]) {
   text-align: center;
   overflow-x: auto;
-}
-.post details > p:has(> mjx-container:only-child) > mjx-container,
-.page details > p:has(> mjx-container:only-child) > mjx-container {
-  display: inline-block;
 }
 .post details > :last-child,
 .page details > :last-child {
   margin-bottom: 0;
+}
+
+.post {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 0.2rem 0;
 }
 
 img {
