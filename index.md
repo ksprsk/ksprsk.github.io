@@ -31,26 +31,6 @@ sidebar_order: 1
 <div class="home-categories">
   <div class="home-category-row">
     <div class="home-category-parent">
-      <a href="/categories/note/">Note</a><span class="home-category-total">{{ notes.size | default: 0 }}</span>
-    </div>
-    <div class="home-category-chips">
-      {% if note_subcats.size > 0 %}
-        {% for subcat in note_subcats %}
-          {% assign subcat_count = 0 %}
-          {% for post in notes %}
-            {% if post.categories contains subcat %}
-              {% assign subcat_count = subcat_count | plus: 1 %}
-            {% endif %}
-          {% endfor %}
-          <a class="category-chip" href="/categories/note/#{{ subcat | slugify }}">{{ subcat }}<span class="category-chip-count">{{ subcat_count }}</span></a>
-        {% endfor %}
-      {% else %}
-        <span class="home-category-empty">—</span>
-      {% endif %}
-    </div>
-  </div>
-  <div class="home-category-row">
-    <div class="home-category-parent">
       <a href="/categories/article/">Article</a><span class="home-category-total">{{ articles.size | default: 0 }}</span>
     </div>
     <div class="home-category-chips">
@@ -63,6 +43,26 @@ sidebar_order: 1
             {% endif %}
           {% endfor %}
           <a class="category-chip" href="/categories/article/#{{ subcat | slugify }}">{{ subcat }}<span class="category-chip-count">{{ subcat_count }}</span></a>
+        {% endfor %}
+      {% else %}
+        <span class="home-category-empty">—</span>
+      {% endif %}
+    </div>
+  </div>
+  <div class="home-category-row">
+    <div class="home-category-parent">
+      <a href="/categories/note/">Note</a><span class="home-category-total">{{ notes.size | default: 0 }}</span>
+    </div>
+    <div class="home-category-chips">
+      {% if note_subcats.size > 0 %}
+        {% for subcat in note_subcats %}
+          {% assign subcat_count = 0 %}
+          {% for post in notes %}
+            {% if post.categories contains subcat %}
+              {% assign subcat_count = subcat_count | plus: 1 %}
+            {% endif %}
+          {% endfor %}
+          <a class="category-chip" href="/categories/note/#{{ subcat | slugify }}">{{ subcat }}<span class="category-chip-count">{{ subcat_count }}</span></a>
         {% endfor %}
       {% else %}
         <span class="home-category-empty">—</span>
