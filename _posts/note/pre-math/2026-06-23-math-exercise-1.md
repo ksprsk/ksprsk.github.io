@@ -1,7 +1,7 @@
 ---
 layout: post
 title: 수학 문제 훈련 1
-categories: [note, math]
+categories: [note, pre-math]
 ---
 
 [여기](https://chatgpt.com/share/6a3a7d3b-cc40-83e8-b721-5f212f25e7c9) 있는 일부 문제들을 조금 변형해서 풀어보려고 한다.

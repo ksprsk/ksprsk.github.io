@@ -10,6 +10,12 @@ vendor/bundle/
 # Local-only drafts (not deployed to GH Pages)
 _drafts/
 
+# LaTeX build artifacts for CV
+cv/*.aux
+cv/*.log
+cv/*.out
+cv/*.pdf
+
 # Numerous always-ignore extensions
 *.diff
 *.err

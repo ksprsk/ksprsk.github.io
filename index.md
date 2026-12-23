@@ -7,12 +7,69 @@ sidebar_order: 1
 
 {% assign notes = site.categories.note %}
 {% assign articles = site.categories.article %}
-{% assign note_found = "" %}
-{% assign article_found = "" %}
+{% assign note_subcats = "" | split: "" %}
+{% for post in notes %}
+  {% for cat in post.categories %}
+    {% if cat != "note" %}
+      {% unless note_subcats contains cat %}
+        {% assign note_subcats = note_subcats | push: cat %}
+      {% endunless %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+{% assign article_subcats = "" | split: "" %}
+{% for post in articles %}
+  {% for cat in post.categories %}
+    {% if cat != "article" %}
+      {% unless article_subcats contains cat %}
+        {% assign article_subcats = article_subcats | push: cat %}
+      {% endunless %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
 
-**[Note](/categories/note/)** ({{ notes.size }}): {% for post in notes %}{% for cat in post.categories %}{% if cat != "note" %}{% capture subcat_check %},{{ cat }},{% endcapture %}{% unless note_found contains subcat_check %}{% capture note_found %}{{ note_found }}{{ subcat_check }}{% endcapture %}[{{ cat }}](/categories/note/#{{ cat | slugify }}) {% endunless %}{% endif %}{% endfor %}{% endfor %}
-
-**[Article](/categories/article/)** ({{ articles.size }}): {% for post in articles %}{% for cat in post.categories %}{% if cat != "article" %}{% capture subcat_check %},{{ cat }},{% endcapture %}{% unless article_found contains subcat_check %}{% capture article_found %}{{ article_found }}{{ subcat_check }}{% endcapture %}[{{ cat }}](/categories/article/#{{ cat | slugify }}) {% endunless %}{% endif %}{% endfor %}{% endfor %}
+<div class="home-categories">
+  <div class="home-category-row">
+    <div class="home-category-parent">
+      <a href="/categories/note/">Note</a><span class="home-category-total">{{ notes.size | default: 0 }}</span>
+    </div>
+    <div class="home-category-chips">
+      {% if note_subcats.size > 0 %}
+        {% for subcat in note_subcats %}
+          {% assign subcat_count = 0 %}
+          {% for post in notes %}
+            {% if post.categories contains subcat %}
+              {% assign subcat_count = subcat_count | plus: 1 %}
+            {% endif %}
+          {% endfor %}
+          <a class="category-chip" href="/categories/note/#{{ subcat | slugify }}">{{ subcat }}<span class="category-chip-count">{{ subcat_count }}</span></a>
+        {% endfor %}
+      {% else %}
+        <span class="home-category-empty">—</span>
+      {% endif %}
+    </div>
+  </div>
+  <div class="home-category-row">
+    <div class="home-category-parent">
+      <a href="/categories/article/">Article</a><span class="home-category-total">{{ articles.size | default: 0 }}</span>
+    </div>
+    <div class="home-category-chips">
+      {% if article_subcats.size > 0 %}
+        {% for subcat in article_subcats %}
+          {% assign subcat_count = 0 %}
+          {% for post in articles %}
+            {% if post.categories contains subcat %}
+              {% assign subcat_count = subcat_count | plus: 1 %}
+            {% endif %}
+          {% endfor %}
+          <a class="category-chip" href="/categories/article/#{{ subcat | slugify }}">{{ subcat }}<span class="category-chip-count">{{ subcat_count }}</span></a>
+        {% endfor %}
+      {% else %}
+        <span class="home-category-empty">—</span>
+      {% endif %}
+    </div>
+  </div>
+</div>
 
 ---
 

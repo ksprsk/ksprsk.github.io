@@ -17,6 +17,18 @@ plugins: []
 
 # Build settings
 timezone: Asia/Seoul
+exclude:
+  - cv/
+  - Makefile
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+
+# Comments (Supabase)
+supabase:
+  url:               https://lrajaqztnweagozpqzso.supabase.co
+  publishable_key:   sb_publishable_Uaysvgfg4WCIA2Hm_gZU_Q_6RHtA6Tv
 
 # Custom vars
 version:             1.1.0

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: 수학 문제 훈련 4
-categories: [note, math]
+categories: [note, pre-math]
 ---
 
 

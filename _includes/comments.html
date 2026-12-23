@@ -1,0 +1,41 @@
+{% if page.comments != false and site.supabase.url and site.supabase.publishable_key %}
+<section
+  id="comments"
+  class="comments-section"
+  data-supabase-url="{{ site.supabase.url }}"
+  data-supabase-key="{{ site.supabase.publishable_key }}"
+  data-post-slug="{{ page.url | relative_url }}"
+>
+  <div class="comments-header">
+    <h2 class="comments-title">Comments <span class="comments-count" data-comments-count></span></h2>
+  </div>
+
+  <div class="comments-auth" data-comments-auth></div>
+
+  <div class="comments-composer" data-comments-composer hidden>
+    <form class="comment-form" data-root-comment-form>
+      <textarea
+        class="comment-textarea"
+        name="content"
+        rows="3"
+        maxlength="4000"
+        placeholder="댓글을 남겨보세요..."
+        required
+      ></textarea>
+      <div class="comment-form-actions">
+        <span class="comment-form-hint">마크다운 미지원 · 최대 4,000자</span>
+        <button type="submit" class="comment-btn comment-btn-primary">댓글 작성</button>
+      </div>
+    </form>
+  </div>
+
+  <p class="comments-status" data-comments-status hidden></p>
+
+  <div class="comments-list" data-comments-list>
+    <p class="comments-empty">댓글을 불러오는 중...</p>
+  </div>
+</section>
+
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="{{ '/public/js/comments.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+{% endif %}
