@@ -186,7 +186,3 @@ $$\begin{array}{ccccc}
 ---
 
 정리하자면, 아이디얼 $I$가 정의하는 해집합 functor $V\_{(-)}(I)$를 다루는 것은 결국 $\operatorname{Hom}\_{R\text{-}\mathbf{Alg}}(P/I, -)$를 다루는 것과 같다. 해집합과 그 사이의 사상까지 포함한 기하적 정보가 몫 대수 $P/I$ 하나에 통째로 담긴 셈이다.
-
-그런데 여기서 한 가지만 더 생각해보면, $\operatorname{Hom}\_{R\text{-}\mathbf{Alg}}(S, -)$라는 functor 자체는 $S$가 굳이 $P/I$ 꼴이 아니더라도 임의의 가환 $R$-대수 $S$에 대해 그대로 정의된다. 지금 다룬 상황조차 임의의 $R$-대수 $S$에 대해 $\operatorname{Hom}\_{R\text{-}\mathbf{Alg}}(S, -)$를 다루는 것의 특수한 경우로 볼 수 있지 않을까?
-
-*(to be continued...)*
