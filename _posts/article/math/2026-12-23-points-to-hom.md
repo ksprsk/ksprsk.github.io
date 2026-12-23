@@ -29,15 +29,15 @@ $$x^2 + y^2 = 25$$
 
 1번을 생각할 수 있는 근본적인 이유는 우리가 '대입'을 자연스럽게 떠올릴 수 있기 때문이다. 예를 들어 $x^2 + y^2 - 25$에 $(x, y) \mapsto (10.3, 4.5) \in \mathbb{R}^2$를 대입하면 $10.3^2 + 4.5^2 - 25 = 101.34 \in \mathbb{R}$처럼 그 결과가 $\mathbb{R}$에 놓인다고 기대할 수 있다.
 
-이러한 대입은 변수 간의 곱, 항들의 합, 그리고 계수와 상수항을 옮기는 연산($\mathbb{Z} \to \mathbb{R}$)을 요구한다. 일반 환 $R$로 옮겨보면 이는 정확히 $R$-대수가 갖추는 구조다. 따라서 환 $R$을 계수로 가지는 다항식에 $R$-대수 $A$의 원소를 대입하는 상황으로 자연스럽게 일반화할 수 있다.
+이러한 대입은 변수 간의 곱, 항들의 합, 그리고 계수와 상수항을 옮기는 연산($\mathbb{Z} \to \mathbb{R}$)을 요구한다. 일반 환 $R$로 옮겨보면 이는 정확히 $R$-대수가 갖추는 구조다. 실제로 $R$-대수 $A$의 구조 사상 $\iota : R \to A$를 쓰면, $P := R[x_1, \dots, x_n]$의 다항식 $f = \sum c\_\alpha x^\alpha$와 $a = (a_1, \dots, a_n) \in A^n$에 대해 $f(a) := \sum \iota(c\_\alpha) a^\alpha \in A$로 대입이 잘 정의된다.
 
 2번을 생각해보면, 해집합을 아예 다음과 같이 쓸 수도 있다.
 
 $$\{ (a, b) \in \mathbb{Z}^2 \mid \text{for all } f \in (x^2 + y^2 - 25),\; f(a, b) = 0 \}$$
 
-생성원 $x^2 + y^2 - 25$에 어떤 다항식을 곱해도 대입값은 여전히 $0$이기 때문이다.
+생성원 $x^2 + y^2 - 25$에 어떤 다항식을 곱해도 대입값은 여전히 $0$이기 때문이다. 더 일반적으로 $P$의 여러 방정식 $f_1 = \dots = f_m = 0$을 동시에 만족하는 점은, 이들에 다항식을 곱해 더한 조합 $\sum g_j f_j$에 대해서도 모두 $0$이 된다. 즉 방정식 조건들을 그것이 생성하는 아이디얼 $I \subseteq P$로 바꿔 잡아도 해집합은 변하지 않는다.
 
-이를 일반화해서 $P := R[x_1, \dots, x_n]$의 임의의 아이디얼 $I$를 잡으면, $R$에서의 해집합은 $\lbrace a \in R^n \mid \text{for all } f \in I,\; f(a) = 0 \rbrace$이 된다. 여기에 1번의 관찰을 합쳐, $V_A(I)$를 다음과 같이 정의한다.
+이제 두 관찰을 합쳐, 임의의 아이디얼 $I$에 대해 $V_A(I)$를 다음과 같이 정의한다.
 
 > **Definition**<br>
 > 환 $R$, 다항식환 $P = R[x_1, \dots, x_n]$, $P$의 아이디얼 $I$, 그리고 $R$-대수 $A$에 대하여, $A$에서의 $I$의 해집합을 다음과 같이 정의한다.
@@ -50,7 +50,7 @@ $$\{ (a, b) \in \mathbb{Z}^2 \mid \text{for all } f \in (x^2 + y^2 - 25),\; f(a,
 
 ## Points to Hom
 
-여기서 흥미로운 사실 하나가 나타난다. $V_A(I)$는 겉보기에 $A^n$의 부분집합이지만, $P$를 아이디얼 $I$로 자른 몫 $R$-대수 $P/I$를 꺼내면 완전히 대수적인 집합과 일대일 대응한다.
+$a \in V_A(I)$를 대입하는 연산은 $P$의 아이디얼 $I$를 통째로 $0$으로 보낸다. 이 때문에 $V_A(I)$의 점들은 몫 $R$-대수 $P/I$에서 $A$로 가는 준동형으로 다시 읽을 수 있다.
 
 > **Theorem 1**<br>
 > 환 $R$, 다항식환 $P = R[x_1, \dots, x_n]$, $P$의 아이디얼 $I$, 그리고 canonical projection $\pi : P \to P/I$가 주어졌다고 하자. 임의의 $R$-대수 $A$에 대하여, 다음 사상은 bijection이다.
@@ -98,7 +98,11 @@ $\Phi_A = \alpha \circ \pi^*$는 두 bijection의 합성이므로 bijection이�
 
 </details>
 
-이 대응이 자연스럽게 읽히는 지점은, $I$를 $0$으로 보내는 $P \to A$ 준동형들의 집합 $H_I$를 양쪽 사이에 두고 볼 때다. 왼쪽($\operatorname{Hom}\_{R\text{-}\mathbf{Alg}}(P/I, A) \cong H_I$)은 몫 대수의 보편성질에서, 오른쪽($H_I \cong V_A(I)$)은 다항식환의 보편성질에 $I \subseteq \ker$ 조건을 건 제한에서 그대로 나온다.
+개인적으로는 중간 집합
+
+$$H_I := \bigl\{\tilde{\phi} \in \operatorname{Hom}_{R\text{-}\mathbf{Alg}}(P, A) \;\big|\; I \subseteq \ker(\tilde{\phi})\bigr\}$$
+
+를 두고 양쪽과의 동형을 각각 보는 편이 가장 직관적이다. 왼쪽($\operatorname{Hom}\_{R\text{-}\mathbf{Alg}}(P/I, A) \cong H_I$)은 몫 대수의 보편성질에서, 오른쪽($H_I \cong V_A(I)$)은 각 점 $a \in A^n$을 대입 사상 $\operatorname{ev}_a : P \to A$ ($f \mapsto f(a)$)로 대응시키는 다항식환의 보편성질에 $I \subseteq \ker$ 조건을 건 제한에서 그대로 나온다.
 
 앞의 $x^2 + y^2 = 25$ 예시에서 $P = \mathbb{Z}[x, y]$, $I = (x^2 + y^2 - 25)$, $A = \mathbb{Z}$인 경우를 $H_I$ 관점으로 보자. 점 $(3, 4) \in V\_{\mathbb{Z}}(I)$의 대입 사상 $\operatorname{ev}\_{(3, 4)} : P \to \mathbb{Z}$는 생성원 $x^2 + y^2 - 25$를 $3^2 + 4^2 - 25 = 0$으로 보낸다. 따라서 $I \subseteq \ker(\operatorname{ev}\_{(3, 4)})$, 즉 $\operatorname{ev}\_{(3, 4)} \in H_I$이며, $\operatorname{Hom}\_{\mathbb{Z}\text{-}\mathbf{Alg}}(P/I, \mathbb{Z}) \cong H_I$에 의해 $P/I \to \mathbb{Z}$ 준동형 하나에 정확히 대응된다.
 
@@ -183,8 +187,8 @@ $$\begin{array}{ccccc}
 
 </details>
 
-앞의 예시에서 $\mathbb{Z} \hookrightarrow \mathbb{Q}$나 $\mathbb{Z} \to \mathbb{F}_7$ 같은 사상을 따라 $x^2 + y^2 = 25$의 정수해가 유리수해나 $\mathbb{F}_7$ 위의 해로 옮겨가는 과정이, $\operatorname{Hom}\_{\mathbb{Z}\text{-}\mathbf{Alg}}(\mathbb{Z}[x, y]/(x^2 + y^2 - 25), -)$ 쪽에서 단순히 사상을 합성하는 연산과 완전히 맞물려 돌아간다는 뜻이다.
+앞의 예시에서 $\mathbb{Z} \hookrightarrow \mathbb{Q}$나 $\mathbb{Z} \to \mathbb{F}_7$를 따라 $x^2 + y^2 = 25$의 정수해를 유리수해나 $\mathbb{F}_7$ 위의 해로 옮기는 연산은 $\operatorname{Hom}\_{\mathbb{Z}\text{-}\mathbf{Alg}}(\mathbb{Z}[x, y]/(x^2 + y^2 - 25), -)$ 쪽의 사상 합성과 완전히 같다.
 
 ---
 
-정리하자면, 아이디얼 $I$가 정의하는 해집합 functor $V\_{(-)}(I)$를 다루는 것은 결국 $\operatorname{Hom}\_{R\text{-}\mathbf{Alg}}(P/I, -)$를 다루는 것과 같다. 해집합과 그 사이의 사상까지 포함한 기하적 정보가 몫 대수 $P/I$ 하나에 통째로 담긴 셈이다.
+정리하자면, 아이디얼 $I$가 정의하는 해집합 functor $V\_{(-)}(I)$를 다루는 것은 결국 $\operatorname{Hom}\_{R\text{-}\mathbf{Alg}}(P/I, -)$를 다루는 것과 같다. 즉, 몫 대수 $P/I$ 하나가 이 $\operatorname{Hom}$ functor를 통해 기하적 정보를 완전히 담고 있다.
