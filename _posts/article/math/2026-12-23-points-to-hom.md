@@ -8,11 +8,11 @@ categories: [article, math]
 
 이 글은 다항방정식의 해집합에서 출발해 다음 내용을 순서대로 다룬다.
 
-- 환 $R$ 위의 다항방정식 조건들을 다항식환 $P$의 아이디얼 $I$로 일반화한다.
-- 임의의 $R$-대수 $A$에 대해, $A$에서의 해집합과 $\operatorname{Hom}\_{R\text{-}\mathbf{Alg}}(P/I, A)$의 일대일 대응을 보인다.
+- 가환환 $R$ 위의 다항방정식 조건들을 다항식환 $P$의 아이디얼 $I$로 일반화한다.
+- 임의의 가환 $R$-대수 $A$에 대해, $A$에서의 해집합과 $\operatorname{Hom}\_{R\text{-}\mathbf{Alg}}(P/I, A)$의 일대일 대응을 보인다.
 - $R\text{-}\mathbf{Alg}$에서 해집합과 준동형 집합으로 보내는 두 functor를 구성하고, 둘 사이의 자연동형을 보인다.
 
-이 글에서 다루는 모든 환과 대수는 단위원을 가지는 가환환·가환대수로 가정한다.
+이 글에서 모든 환은 단위원을 가지는 것으로 가정하며, $R$은 가환환으로 고정한다.
 
 ---
 
@@ -29,7 +29,7 @@ $$x^2 + y^2 = 25$$
 
 1번을 생각할 수 있는 근본적인 이유는 우리가 '대입'을 자연스럽게 떠올릴 수 있기 때문이다. 예를 들어 $x^2 + y^2 - 25$에 $(x, y) \mapsto (10.3, 4.5) \in \mathbb{R}^2$를 대입하면 $10.3^2 + 4.5^2 - 25 = 101.34 \in \mathbb{R}$처럼 그 결과가 $\mathbb{R}$에 놓인다고 기대할 수 있다.
 
-이러한 대입은 변수 간의 곱, 항들의 합, 그리고 계수의 스칼라곱(상수항은 $c \cdot 1$)을 요구한다. 일반 환 $R$로 옮겨보면 이는 정확히 $R$-대수가 갖추는 구조다. 실제로 $P := R[x_1, \dots, x_n]$의 다항식 $f = \sum c\_\alpha x^\alpha$와 $a = (a_1, \dots, a_n) \in A^n$에 대해, $R$-대수 $A$의 스칼라곱으로 $f(a) := \sum c\_\alpha \cdot a^\alpha \in A$ ($a^0 := 1_A$)라 두면 대입이 잘 정의된다.
+이러한 대입은 변수 간의 곱, 항들의 합, 그리고 계수의 스칼라곱(상수항은 $c \cdot 1$)을 요구한다. 일반적인 가환환 $R$로 옮겨보면 이는 정확히 가환 $R$-대수가 갖추는 구조다. 실제로 $P := R[x_1, \dots, x_n]$의 다항식 $f = \sum c\_\alpha x^\alpha$와 $a = (a_1, \dots, a_n) \in A^n$에 대해, 가환 $R$-대수 $A$의 스칼라곱으로 $f(a) := \sum c\_\alpha \cdot a^\alpha \in A$ ($a^0 := 1_A$)라 두면 대입이 잘 정의된다.
 
 2번을 생각해보면, 해집합을 아예 다음과 같이 쓸 수도 있다.
 
@@ -40,11 +40,11 @@ $$\{ (a, b) \in \mathbb{Z}^2 \mid \text{for all } f \in (x^2 + y^2 - 25),\; f(a,
 이제 두 관찰을 합쳐, 임의의 아이디얼 $I$에 대해 $V_A(I)$를 다음과 같이 정의한다.
 
 > **Definition**<br>
-> 환 $R$, 다항식환 $P = R[x_1, \dots, x_n]$, $P$의 아이디얼 $I$, 그리고 $R$-대수 $A$에 대하여, $A$에서의 $I$의 해집합을 다음과 같이 정의한다.
+> 가환환 $R$, 다항식환 $P = R[x_1, \dots, x_n]$, $P$의 아이디얼 $I$, 그리고 가환 $R$-대수 $A$에 대하여, $A$에서의 $I$의 해집합을 다음과 같이 정의한다.
 >
 > $$V_A(I) := \bigl\{ a = (a_1, \dots, a_n) \in A^n \;\big|\; \forall f \in I,\; f(a) = 0 \bigr\}$$
 
-이제 $\mathbb{Z}, \mathbb{Q}, \mathbb{R}, \mathbb{F}_7$ 모두 $\mathbb{Z}$-대수이므로 그대로 $A$ 자리에 넣을 수 있다.
+이제 $\mathbb{Z}, \mathbb{Q}, \mathbb{R}, \mathbb{F}_7$ 모두 가환 $\mathbb{Z}$-대수이므로 그대로 $A$ 자리에 넣을 수 있다.
 
 ---
 
@@ -53,7 +53,7 @@ $$\{ (a, b) \in \mathbb{Z}^2 \mid \text{for all } f \in (x^2 + y^2 - 25),\; f(a,
 $a \in V_A(I)$를 대입하는 연산은 $P$의 아이디얼 $I$를 통째로 $0$으로 보낸다. 이 때문에 $V_A(I)$의 점들은 몫 $R$-대수 $P/I$에서 $A$로 가는 준동형으로 다시 읽을 수 있다.
 
 > **Theorem 1**<br>
-> 환 $R$, 다항식환 $P = R[x_1, \dots, x_n]$, $P$의 아이디얼 $I$, 그리고 canonical projection $\pi : P \to P/I$가 주어졌다고 하자. 임의의 $R$-대수 $A$에 대하여, 다음 사상은 bijection이다.
+> 가환환 $R$, 다항식환 $P = R[x_1, \dots, x_n]$, $P$의 아이디얼 $I$, 그리고 canonical projection $\pi : P \to P/I$가 주어졌다고 하자. 임의의 가환 $R$-대수 $A$에 대하여, 다음 사상은 bijection이다.
 >
 > $$\begin{aligned}
 > \Phi_A : \operatorname{Hom}_{R\text{-}\mathbf{Alg}}(P/I, A) &\longrightarrow V_A(I) \\
@@ -112,11 +112,11 @@ $$H_I := \bigl\{\tilde{\phi} \in \operatorname{Hom}_{R\text{-}\mathbf{Alg}}(P, A
 
 ## Natural Isomorphism
 
-앞 절에서는 고정된 $R$-대수 $A$ 하나에 대해 해집합을 준동형 집합으로 바꿔 볼 수 있음을 확인했다.
+앞 절에서는 고정된 가환 $R$-대수 $A$ 하나에 대해 해집합을 준동형 집합으로 바꿔 볼 수 있음을 확인했다.
 
-다만 여기서 한 걸음 더 나가면 더 중요한 사실이 보인다. $A$를 고정해두지 않고, $R$-대수 준동형 $\varphi : A \to B$를 따라 $A$를 다른 $R$-대수 $B$로 바꿀 때 양쪽 집합이 함께 움직인다는 점이다.
+다만 여기서 한 걸음 더 나가면 더 중요한 사실이 보인다. $A$를 고정해두지 않고, $R$-대수 준동형 $\varphi : A \to B$를 따라 $A$를 다른 가환 $R$-대수 $B$로 바꿀 때 양쪽 집합이 함께 움직인다는 점이다.
 
-$R$-대수들과 $R$-대수 준동형들의 범주를 $R\text{-}\mathbf{Alg}$라 하자. 이제 $R\text{-}\mathbf{Alg}$에서 $\mathbf{Set}$으로 가는 두 개의 functor를 정의한다.
+가환 $R$-대수들과 $R$-대수 준동형들의 범주를 $R\text{-}\mathbf{Alg}$라 하자. 이제 $R\text{-}\mathbf{Alg}$에서 $\mathbf{Set}$으로 가는 두 개의 functor를 정의한다.
 
 첫째는 해집합 functor $V\_{(-)}(I) : R\text{-}\mathbf{Alg} \to \mathbf{Set}$이다.
 - 각 object $A$를 해집합 $V_A(I)$로 보낸다.
@@ -156,7 +156,7 @@ $$\begin{aligned}
 이제 Theorem 1에서 각 $A$마다 얻었던 일대일 대응 $\Phi_A$들을 모아두면, 이것이 단순한 집합 대응의 모음이 아니라 두 functor 사이의 자연동형을 이룬다.
 
 > **Theorem 2**<br>
-> 환 $R$, 다항식환 $P = R[x_1, \dots, x_n]$, 그리고 $P$의 아이디얼 $I$에 대하여, 사상족 $\Phi = (\Phi_A)\_{A \in R\text{-}\mathbf{Alg}}$는 두 functor 사이의 자연동형이다.
+> 가환환 $R$, 다항식환 $P = R[x_1, \dots, x_n]$, 그리고 $P$의 아이디얼 $I$에 대하여, 사상족 $\Phi = (\Phi_A)\_{A \in R\text{-}\mathbf{Alg}}$는 두 functor 사이의 자연동형이다.
 >
 > $$\Phi : \operatorname{Hom}_{R\text{-}\mathbf{Alg}}(P/I, -) \xrightarrow{\;\sim\;} V_{(-)}(I)$$
 
